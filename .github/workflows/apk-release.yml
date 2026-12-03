@@ -17,6 +17,10 @@ on:
         required: false
         default: false
         type: boolean
+      version_code:
+        description: "versionCode a publicar (vacío = run_number). Fijalo para una publicación concreta."
+        required: false
+        type: string
   schedule:
     - cron: "0 9 * * 0"
 
@@ -144,8 +148,8 @@ jobs:
           cd android
           ./gradlew assembleRelease \
             -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
-            -PversionCode="${{ github.run_number }}" \
-            -PversionName="1.0.${{ github.run_number }}"
+            -PversionCode="${{ inputs.version_code || github.run_number }}" \
+            -PversionName="1.0.${{ inputs.version_code || github.run_number }}"
 
       - name: Publicar en R2
         if: ${{ !inputs.dry_run }}
@@ -158,7 +162,7 @@ jobs:
           SEED_CV: ${{ env.SEED_CV }}
         run: |
           set -euo pipefail
-          vc="${{ github.run_number }}"
+          vc="${{ inputs.version_code || github.run_number }}"
           key="apk/$vc/piiyaak-$vc.apk"
           bun run --silent scripts/upload-apk-to-r2.ts \
             --file android/app/build/outputs/apk/release/app-release.apk \
