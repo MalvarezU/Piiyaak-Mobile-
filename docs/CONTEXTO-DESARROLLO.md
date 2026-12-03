@@ -95,12 +95,12 @@ DATABASE_URL="mysql://...@host:3306/u357487330_piiyaakDB"
 NEXTAUTH_SECRET, NEXTAUTH_URL="https://piiyaak.com"
 GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 ADMIN_EMAIL/PASSWORD/NAME
-CI_SYNC_SECRET=18fad2fded9562819481eee298c3d79223662761a0214d29bb5d722a8454b8d3
+CI_SYNC_SECRET=<definir-en-secret-github-no-en-el-codigo>
 
 # R2 (medios + semillas + APK)
 R2_ACCOUNT_ID=1b0f488650121b288ca19d39d05aac6d
-R2_ACCESS_KEY_ID=dee0f4d467d2da5345732f84e9f9581f
-R2_SECRET_ACCESS_KEY=029f12f6fc35978641ebf130d39d1a54db5e69c139488e5d1db5629c2294ed4c
+R2_ACCESS_KEY_ID=<definir-en-secret-github-no-en-el-codigo>
+R2_SECRET_ACCESS_KEY=<definir-en-secret-github-no-en-el-codigo>
 R2_BUCKET=ilustraciones-piiyaal-test        # ⚠️ test; usar bucket real de prod
 R2_PUBLIC_BASE_URL=https://pub-cc9e53869548453a91a0d518d085a6c4.r2.dev
 
