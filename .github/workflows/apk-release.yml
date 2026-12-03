@@ -118,11 +118,15 @@ jobs:
       - name: Keystore de firma
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          # Ruta ABSOLUTA: `file(...)` de Gradle resuelve relativo al projectDir
+          # del módulo, que puede variar según dónde se invoque gradlew. Con
+          # ruta absoluta no hay ambigüedad.
+          KEYSTORE_TARGET: ${{ github.workspace }}/android/app/release.keystore
         run: |
           set -euo pipefail
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
-            echo "keystore OK"
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_TARGET"
+            echo "keystore OK: $KEYSTORE_TARGET"
           else
             echo "::warning::sin KEYSTORE_BASE64: se firmará en debug"
           fi
@@ -131,7 +135,7 @@ jobs:
         env:
           EXPO_PUBLIC_API_URL: https://piiyaak.com
           EXPO_PUBLIC_SEED_BASE_URL: ${{ secrets.R2_PUBLIC_BASE_URL }}
-          KEYSTORE_FILE: release.keystore
+          KEYSTORE_FILE: ${{ github.workspace }}/android/app/release.keystore
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
