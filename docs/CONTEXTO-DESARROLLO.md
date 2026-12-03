@@ -98,7 +98,7 @@ ADMIN_EMAIL/PASSWORD/NAME
 CI_SYNC_SECRET=<definir-en-secret-github-no-en-el-codigo>
 
 # R2 (medios + semillas + APK)
-R2_ACCOUNT_ID=1b0f488650121b288ca19d39d05aac6d
+R2_ACCOUNT_ID=<definir-en-secret-github-no-en-el-codigo>
 R2_ACCESS_KEY_ID=<definir-en-secret-github-no-en-el-codigo>
 R2_SECRET_ACCESS_KEY=<definir-en-secret-github-no-en-el-codigo>
 R2_BUCKET=ilustraciones-piiyaal-test        # ⚠️ test; usar bucket real de prod
