@@ -13,3 +13,7 @@ ios/
 
 # Build artifacts (seed/APK locales)
 dist/
+
+# env files (nunca commitear: el repo es publico)
+.env*
+!.env.example
