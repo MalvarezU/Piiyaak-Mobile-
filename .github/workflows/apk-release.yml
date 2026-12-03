@@ -182,6 +182,6 @@ jobs:
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "| métrica | valor |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
-          echo "| versionCode | ${{ github.run_number }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| versionCode | ${{ inputs.version_code || github.run_number }} |" >> "$GITHUB_STEP_SUMMARY"
           echo "| semilla | seed/$SEED_CV |" >> "$GITHUB_STEP_SUMMARY"
           echo "| dry_run | ${{ inputs.dry_run }} |" >> "$GITHUB_STEP_SUMMARY"
