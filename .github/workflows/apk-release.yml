@@ -145,7 +145,7 @@ jobs:
           ./gradlew assembleRelease \
             -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
             -PversionCode="${{ github.run_number }}" \
-            -PversionName="1.${{ github.run_number }}"
+            -PversionName="1.0.${{ github.run_number }}"
 
       - name: Publicar en R2
         if: ${{ !inputs.dry_run }}
@@ -164,7 +164,7 @@ jobs:
             --file android/app/build/outputs/apk/release/app-release.apk \
             --key "$key" \
             --content-type "application/vnd.android.package-archive"
-          latest="{\"versionCode\":$vc,\"versionName\":\"1.$vc\",\"contentVersion\":$SEED_CV,\"apkUrl\":\"$R2_PUBLIC_BASE_URL/$key\",\"sizeBytes\":$(stat -c%s android/app/build/outputs/apk/release/app-release.apk),\"generatedAt\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}"
+          latest="{\"versionCode\":$vc,\"versionName\":\"1.0.$vc\",\"contentVersion\":$SEED_CV,\"apkUrl\":\"$R2_PUBLIC_BASE_URL/$key\",\"sizeBytes\":$(stat -c%s android/app/build/outputs/apk/release/app-release.apk),\"generatedAt\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}"
           echo "$latest" > dist/apk-latest.json
           bun run --silent scripts/upload-apk-to-r2.ts \
             --file dist/apk-latest.json \
